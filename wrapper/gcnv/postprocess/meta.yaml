@@ -1,0 +1,16 @@
+name: gcnv postprocess
+description: Join a sample's per-shard calls into one VCF.
+tool: gatk PostprocessGermlineCNVCalls
+input:
+  - per-shard call directories
+  - per-shard model directories
+  - contig ploidy calls
+output:
+  - interval-level VCF
+  - segment-level VCF
+  - denoised copy ratios
+notes: |
+  The shards are an implementation detail of training; a caller's output is not
+  interpretable until they are put back together here.
+authors:
+  - Yu-Yu Lin

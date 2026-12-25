@@ -1,0 +1,9 @@
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - gatk4 ==4.6.2.0
+  # The Python half of gCNV, as shipped inside GATK 4.6.2.0.
+  - gcnvkernel ==0.9
+  - gxx_linux-64
+  - openjdk >=17

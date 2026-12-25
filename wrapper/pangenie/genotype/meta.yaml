@@ -1,0 +1,13 @@
+name: pangenie genotype
+description: Genotype one sample's reads against the pangenome panel.
+tool: PanGenie
+input:
+  - reads of one sample
+  - PanGenie index
+output:
+  - genotyped VCF for that sample
+notes: |
+  Alignment-free: it genotypes the variants already in the panel rather than
+  discovering new ones. That bounds what this caller can and cannot find.
+authors:
+  - Yu-Yu Lin

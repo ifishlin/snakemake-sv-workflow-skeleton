@@ -1,0 +1,13 @@
+name: pangenie index
+description: Build the index of a pangenome reference panel.
+tool: PanGenie-index
+input:
+  - reference genome
+  - panel VCF (multiallelic, phased)
+output:
+  - PanGenie index
+notes: |
+  Built once per panel. Genotyping many samples against one panel is the reason
+  the index is a separate rule rather than part of genotyping.
+authors:
+  - Yu-Yu Lin

@@ -1,0 +1,14 @@
+name: pangenie biallelic
+description: Split the panel's multiallelic records into biallelic ones.
+tool: convert-to-biallelic
+input:
+  - genotyped VCF
+  - panel segment definitions
+output:
+  - biallelic VCF
+notes: |
+  The panel is genotyped as multiallelic bubbles; downstream tools expect one
+  alternate allele per record. The conversion has to preserve the genotype,
+  which is why it is a script and not a bcftools one-liner.
+authors:
+  - Yu-Yu Lin

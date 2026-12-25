@@ -1,0 +1,27 @@
+# Example configuration. Copy to config/config.yaml and fill in.
+#
+# The values below are placeholders, not recommendations: bin length, shard size and
+# the quality floor all depend on the assay and the cohort, and have to be chosen and
+# measured per project.
+project: example
+
+samples: config/samples.tsv
+
+callers:
+  - gcnv
+  - pangenie
+
+reference:
+  genome: /path/to/GRCh38.fa
+
+gcnv:
+  # training_samples: config/training_samples.txt
+  training_size: <set per cohort>
+  bin_length: <set per assay>
+  shard_size: <set per run>
+  min_qs: <set per project>
+  contigs: []
+
+pangenie:
+  panel: /path/to/panel.phased.vcf.gz
+  segments: /path/to/panel.segments.tsv

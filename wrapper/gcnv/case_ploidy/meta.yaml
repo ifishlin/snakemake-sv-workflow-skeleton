@@ -1,0 +1,13 @@
+name: gcnv case ploidy
+description: Infer contig ploidy for a sample outside the training set.
+tool: gatk DetermineGermlineContigPloidy (case mode)
+input:
+  - read counts of one sample
+  - ploidy model from training
+output:
+  - ploidy calls for that sample
+notes: |
+  Case mode reuses the trained model rather than re-deriving it, which is what
+  keeps a later sample comparable with the cohort it is called against.
+authors:
+  - Yu-Yu Lin

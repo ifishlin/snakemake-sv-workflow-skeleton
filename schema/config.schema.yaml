@@ -1,0 +1,86 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+description: Workflow configuration
+type: object
+
+properties:
+  project:
+    type: string
+    description: Name used for the merged output files.
+
+  samples:
+    type: string
+    description: Path to the sample sheet (see samples.schema.yaml).
+
+  callers:
+    type: array
+    description: Which callers to run.
+    items:
+      type: string
+      enum: [gcnv, pangenie]
+    minItems: 1
+
+  reference:
+    type: object
+    properties:
+      genome:
+        type: string
+        description: Reference FASTA. GRCh38 unless the panel says otherwise.
+    required: [genome]
+
+  gcnv:
+    type: object
+    description: |
+      Every field is optional, but the ones without a sensible universal default
+      must be set for a real run: a value that suits one cohort and sequencing
+      protocol does not transfer to another.
+    properties:
+      training_samples:
+        type: string
+        description: File listing the sample ids to train the model on.
+      training_size:
+        type: integer
+        minimum: 1
+        description: How many samples to pick when no list is given.
+      model_dir:
+        type: string
+        description: A model trained in an earlier run. Set it and nothing is trained.
+      bin_length:
+        type: integer
+        minimum: 1
+        description: Bin width. Follows the assay — exomes and genomes differ.
+      shard_size:
+        type: integer
+        minimum: 1
+        description: Bins per shard. Trades wall time against memory per job.
+      min_qs:
+        type: integer
+        minimum: 0
+        description: Quality floor for keeping a copy-number change.
+      contigs:
+        type: array
+        items: { type: string }
+        description: Contigs to call on. Empty means all in the reference.
+      gatk:
+        type: string
+        description: GATK executable, if not on PATH.
+      train_extra:
+        type: string
+      case_extra:
+        type: string
+
+  pangenie:
+    type: object
+    properties:
+      panel:
+        type: string
+        description: Phased multiallelic panel VCF.
+      segments:
+        type: string
+        description: Panel segment definitions, needed to split bubbles.
+      extra:
+        type: string
+      index_extra:
+        type: string
+    required: [panel, segments]
+
+required: [project, samples, callers, reference]

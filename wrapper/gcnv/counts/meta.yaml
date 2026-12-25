@@ -1,0 +1,12 @@
+name: gcnv counts
+description: Count the reads of one sample in every bin.
+tool: gatk CollectReadCounts
+input:
+  - alignment of one sample
+  - interval list
+output:
+  - read counts of that sample, one value per bin
+notes: |
+  The only step that touches the alignments. Everything downstream reads counts.
+authors:
+  - Yu-Yu Lin

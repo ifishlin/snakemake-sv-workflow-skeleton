@@ -1,0 +1,6 @@
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - pangenie ==3.1.0
+  - bcftools >=1.19

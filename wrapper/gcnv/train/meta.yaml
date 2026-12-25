@@ -1,0 +1,17 @@
+name: gcnv train
+description: Train the copy-number model on one shard.
+tool: gatk GermlineCNVCaller --run-mode COHORT
+input:
+  - read counts of the training samples
+  - interval list of one shard
+  - contig ploidy calls
+  - annotated intervals
+output:
+  - <prefix>-calls directory
+  - <prefix>-model directory
+notes: |
+  This is the training step. The calls it writes belong to the training samples;
+  the model directory is what case mode later consumes.
+  Memory and runtime scale with bins per shard and sample count.
+authors:
+  - Yu-Yu Lin

@@ -1,0 +1,4 @@
+sample	alignment	reads	gcnv_train
+SAMPLE_A	/path/to/SAMPLE_A.cram	/path/to/SAMPLE_A.fastq.gz	yes
+SAMPLE_B	/path/to/SAMPLE_B.cram	/path/to/SAMPLE_B.fastq.gz	yes
+SAMPLE_C	/path/to/SAMPLE_C.cram	/path/to/SAMPLE_C.fastq.gz	no

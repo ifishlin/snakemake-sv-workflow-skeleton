@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.snakemake/
+output/
+logs/
+config/config.yaml
+config/samples.tsv
+.DS_Store

@@ -1,0 +1,15 @@
+name: gcnv ploidy
+description: Infer how many copies of each contig each training sample carries.
+tool: gatk DetermineGermlineContigPloidy (cohort mode)
+input:
+  - read counts of the training samples
+  - filtered intervals
+  - contig priors
+output:
+  - ploidy calls
+  - ploidy model
+notes: |
+  Separating contig-level ploidy from bin-level copy number is what lets the
+  caller handle sex chromosomes without special-casing them.
+authors:
+  - Yu-Yu Lin

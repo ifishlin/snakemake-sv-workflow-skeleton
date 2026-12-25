@@ -1,0 +1,14 @@
+name: gcnv filter
+description: Drop the bins that do not behave consistently across the training samples.
+tool: gatk FilterIntervals
+input:
+  - interval list
+  - annotated intervals
+  - read counts of the training samples
+output:
+  - filtered interval list
+notes: |
+  Bins with extreme GC content, low mappability or erratic coverage are removed
+  here rather than being corrected for later.
+authors:
+  - Yu-Yu Lin

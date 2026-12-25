@@ -1,0 +1,22 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+description: One row per sample
+type: object
+
+properties:
+  sample:
+    type: string
+    description: Sample id. Unique, and used in every output path.
+  alignment:
+    type: string
+    description: Path to the sample's alignment.
+  reads:
+    type: string
+    description: Path to the sample's reads, comma-separated if more than one.
+  gcnv_train:
+    type: string
+    enum: ["yes", "no"]
+    description: |
+      `no` keeps the sample out of gCNV training. It is still called against the
+      model. Use it for samples that should not define what normal looks like.
+
+required: [sample]

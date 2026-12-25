@@ -1,0 +1,13 @@
+name: gcnv intervals
+description: Cut the reference into fixed-length bins and annotate them.
+tool: gatk PreprocessIntervals + AnnotateIntervals
+input:
+  - reference genome
+output:
+  - interval list of all bins
+  - annotated intervals (GC content, mappability)
+notes: |
+  Runs once per reference and bin length, not once per cohort.
+  The annotation is what lets the model correct for GC bias later.
+authors:
+  - Yu-Yu Lin

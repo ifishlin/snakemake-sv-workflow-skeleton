@@ -1,0 +1,14 @@
+name: gcnv case call
+description: Call copy number for one sample on one shard, using the trained model.
+tool: gatk GermlineCNVCaller --run-mode CASE
+input:
+  - read counts of one sample
+  - shard model from training
+  - contig ploidy calls of that sample
+output:
+  - <prefix>-calls directory for that sample and shard
+notes: |
+  One job per sample per shard. This is the step that dominates the job count,
+  so its resource request is the one worth getting right.
+authors:
+  - Yu-Yu Lin

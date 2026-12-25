@@ -1,0 +1,12 @@
+name: gcnv shards
+description: Cut the filtered bins into shards so training can run in parallel.
+tool: interval list splitting
+input:
+  - filtered interval list
+output:
+  - one interval list per shard
+notes: |
+  Shard size trades wall time against memory per job. Both have to be measured
+  for a given cohort; neither is predictable from the sample count alone.
+authors:
+  - Yu-Yu Lin
