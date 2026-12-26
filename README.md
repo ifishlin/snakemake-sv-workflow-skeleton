@@ -57,7 +57,7 @@ calling (case mode, every other sample)
                                                       cnv ──► merge ──► standardize
 ```
 
-Three design decisions are worth the interview question:
+Three design decisions shape the workflow:
 
 **Who trains, and who is called, is decided once.** `get_gcnv_training_samples()` and
 `get_gcnv_model_dir()` in [`rules/meta.smk`](rules/meta.smk) resolve it before any rule
